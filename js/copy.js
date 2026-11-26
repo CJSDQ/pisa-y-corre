@@ -29,7 +29,7 @@ window.COPY = {
   speedAverage: "Velocidad promedio.",
   speedBelow: "Algo lento.",
   speedSlow: "Lento. Base por base.",
-  armCannon: "Cañón. Nadie le corre.",
+  armCannon: "Machete de brazo. Nadie le corre.",
   armPlus: "Buen brazo.",
   armAverage: "Brazo promedio.",
   armBelow: "Brazo flojo.",
