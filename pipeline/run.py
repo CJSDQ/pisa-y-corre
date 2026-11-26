@@ -7,9 +7,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
 import pandas as pd
 
-from pa_la_goma import clips, demo, feeds, fit, players, statcast, write
-from pa_la_goma.config import POOL_SAFE_MAX, SEASONS, SEED
-from pa_la_goma.model import race
+from pisa_y_corre import clips, demo, feeds, fit, players, statcast, write
+from pisa_y_corre.config import POOL_SAFE_MAX, SEASONS, SEED
+from pisa_y_corre.model import race
 
 
 def log(msg):

@@ -1,4 +1,4 @@
-# CLAUDE.md: ¡Pa' la goma!
+# CLAUDE.md: Pisa y Corre
 
 Notas de traspaso. Léelas antes de tocar algo.
 
@@ -10,7 +10,7 @@ Simulador de coach de tercera en español, de CJ (Jesús Negrette). Modo actual:
 
 - Sitio estático, sin build. Scripts clásicos en IIFE que exponen `window.WM`, `window.Store`, `window.Scene`, `window.Game`. Funciona desde `file://`.
 - Todo texto que ponen los scripts va en `js/copy.js` y se lee con `say(key, slots)`.
-- Las constantes del modelo solo existen en `pipeline/pa_la_goma/model.py` (ADR 0003).
+- Las constantes del modelo solo existen en `pipeline/pisa_y_corre/model.py` (ADR 0003).
 - Sin comentarios en el código; las decisiones van en `docs/adr/` (ADR 0006).
 - `localStorage` solo a través de `Store`, con prefijo `plg.`.
 - Diseño: reglas de Alena Song. Un solo color fuerte (`--accent`), solo en Mándalo y en la racha. Una familia tipográfica (Archivo). Un radio (`--radius`). Fondo oscuro, superficie media, texto claro.

@@ -1,6 +1,6 @@
-# ¡Pa' la goma!
+# Pisa y Corre
 
-Simulador de coach de tercera. Corredor en tercera, menos de dos outs, elevado al outfield. Lo atrapan. ¿Pisa y corre?
+Simulador de coach de tercera en español. Corredor en tercera, menos de dos outs, elevado al outfield. Lo atrapan. ¿Pisa y corre?
 
 Cada jugada es real, de MLB 2024 a 2026: un corredor que salió de tercera tras un elevado atrapado por un jardinero. Ves la situación primero (marcador, outs, corredor, jardinero), la jugada desde el cajón de tercera, decides con el reloj corriendo y después ves el video.
 

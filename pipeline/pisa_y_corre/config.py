@@ -22,6 +22,6 @@ POOL_SAFE_MAX = 1500
 SEED = 20261125
 RECENT_DAYS_UNCACHED = 2
 WORKERS = 6
-USER_AGENT = "pa-la-goma data pipeline (github.com/CJSDQ/pa-la-goma)"
+USER_AGENT = "pisa-y-corre data pipeline (github.com/CJSDQ/pisa-y-corre)"
 
 HOME_COUNTRY = "Dominican Republic"

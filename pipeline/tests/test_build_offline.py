@@ -8,7 +8,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run
-from pa_la_goma import config, http, write
+from pisa_y_corre import config, http, write
 
 
 def fake_world(n_games=40, seed=3):

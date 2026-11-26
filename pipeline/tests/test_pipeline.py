@@ -6,8 +6,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from pa_la_goma import feeds, fit, statcast
-from pa_la_goma.model import K_DEFAULT, game_chance, race
+from pisa_y_corre import feeds, fit, statcast
+from pisa_y_corre.model import K_DEFAULT, game_chance, race
 
 
 def runner(rid, origin, end, is_out=False, out_base=None, credits=()):
