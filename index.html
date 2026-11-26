@@ -37,7 +37,6 @@
   <main class="stage">
     <section class="field" id="field">
       <div class="ump" id="ump" hidden></div>
-      <div class="clock" id="clock" hidden></div>
       <div class="clip" id="clipStage" hidden></div>
       <p class="tag" id="depthTag" hidden></p>
       <p class="note" id="note" hidden></p>
@@ -70,6 +69,11 @@
   </main>
 
   <div class="callbar" id="callbar">
+    <div class="timeline" id="timeline" hidden aria-live="off">
+      <span class="tl-label" id="tlLabel"></span>
+      <span class="tl-track"><i id="tlFill"></i></span>
+      <span class="tl-val" id="tlVal"></span>
+    </div>
     <button type="button" class="btn accent" id="sendBtn" disabled><span></span><kbd>M</kbd></button>
     <button type="button" class="btn quiet" id="holdBtn" disabled><span></span><kbd>A</kbd></button>
     <button type="button" class="btn quiet go" id="goBtn"><span></span><kbd>Enter</kbd></button>

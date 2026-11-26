@@ -129,7 +129,7 @@
     $("brief").hidden = false;
     $("reveal").hidden = true;
     $("ump").hidden = true;
-    $("clock").hidden = true;
+    $("timeline").hidden = true;
     $("note").hidden = true;
     $("depthTag").hidden = true;
     bar("brief");
@@ -153,7 +153,6 @@
     bar("decide");
     const c = Store.clock();
     st.deadline = c ? now + c * 1000 : 0;
-    $("clock").hidden = !c;
   }
 
   function decide(call) {
@@ -162,7 +161,6 @@
     st.phase = "race";
     st.tCatch = performance.now();
     bar("race");
-    $("clock").hidden = true;
     const p = st.play;
     const right = (call === "send" && p.result === "safe") || (call === "hold" && p.result === "out");
     st.right = right;
@@ -202,6 +200,7 @@
     $("note").textContent = say("recreation");
     $("note").hidden = false;
     $("depthTag").hidden = true;
+    $("timeline").hidden = true;
     bar("reveal");
     showClip(p);
     toTop();
@@ -254,24 +253,37 @@
     $("bestNum").textContent = say("best", { n: Store.best(Store.clock()) });
   }
 
+  function timeline(labelKey, seconds, frac, low) {
+    const t = $("timeline");
+    t.hidden = false;
+    t.classList.toggle("low", !!low);
+    $("tlLabel").textContent = say(labelKey);
+    $("tlVal").textContent = say("tlSeconds", { s: Math.max(0, seconds).toFixed(1) });
+    $("tlFill").style.width = (Math.min(1, Math.max(0, frac)) * 100).toFixed(1) + "%";
+  }
+
   function loop(now) {
     const r = st.race;
     if (st.phase === "brief") Scene.frame({ phase: "brief" });
     else if (st.phase === "flight") {
       const t = (now - st.t0) / 1000;
       if (t >= r.hang) caught(now);
+      timeline("tlFlight", Math.min(t, r.hang), t / r.hang);
       Scene.frame({ phase: "flight", t: Math.min(t, r.hang) });
     } else if (st.phase === "decide") {
       if (st.deadline) {
         const left = Math.max(0, (st.deadline - now) / 1000);
-        $("clock").textContent = say("clockLeft", { s: Math.ceil(left) });
+        timeline("tlDecide", left, left / Store.clock(), left < 1.5);
         if (left <= 0) decide("timeout");
+      } else {
+        timeline("tlNoClock", (now - st.tCatch) / 1000, 1);
       }
       Scene.frame({ phase: "decide", s: 0 });
     } else if (st.phase === "race") {
       const s = ((now - st.tCatch) / 1000) * FINISH_SPEED;
       Scene.frame({ phase: "race", s, call: st.call });
       const done = st.call === "send" ? Math.max(r.tHome, r.arriveShown) + 0.05 : HOLD_SECONDS;
+      timeline("tlRace", Math.min(s, done), s / done);
       if (st.call === "send" && !st.umpShown && s >= done) showUmp();
       if (s >= done + 0.9) reveal();
     } else Scene.frame({ phase: "race", s: 99, call: st.call });

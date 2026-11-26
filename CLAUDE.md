@@ -17,7 +17,7 @@ Simulador de coach de tercera en español, de CJ (Jesús Negrette). Modo actual:
 
 ## Fases del juego (`js/game.js`)
 
-`brief` (situación antes de la jugada) → `flight` (la bola en el aire) → `decide` (atrapada, reloj) → `race` (carrera; en Aguántalo el corredor amaga y vuelve) → `reveal` (veredicto, modelo, video). La barra de abajo cambia según la fase: un botón en `brief` y `reveal`, dos en `flight` y `decide`.
+`brief` (situación antes de la jugada) → `flight` (la bola en el aire) → `decide` (atrapada, reloj) → `race` (carrera; en Aguántalo el corredor amaga y vuelve) → `reveal` (veredicto, modelo, video). La barra de abajo cambia según la fase: un botón en `brief` y `reveal`, dos en `flight` y `decide`. Encima de los botones va la línea de tiempo (`timeline()`): segundos en el aire, segundos que quedan para decidir y la carrera. No hay otro reloj en pantalla.
 
 La animación después de decidir muestra siempre el resultado real (`arriveShown` en `model.js`). Antes de decidir, nada se ajusta.
 
@@ -27,7 +27,6 @@ La animación después de decidir muestra siempre el resultado real (`arriveShow
 
 ## Pendiente
 
-1. Primera corrida real de la acción `Datos`; revisar `pipeline/out/label_counts.csv` y los números del modelo.
-2. Auditoría post-juego para coaches: página por equipo y juego con cada decisión contra el punto de equilibrio (`pipeline/out/team_decisions.csv` ya sale).
-3. Modo primera a tercera.
-4. Leaderboard compartido.
+1. Auditoría post-juego para coaches: página por equipo y juego con cada decisión contra el punto de equilibrio (`pipeline/out/team_decisions.csv` ya sale).
+2. Modo primera a tercera.
+3. Leaderboard compartido.

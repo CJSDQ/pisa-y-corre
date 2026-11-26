@@ -50,7 +50,11 @@ window.COPY = {
 
   send: "Mándalo",
   hold: "Aguántalo",
-  clockLeft: "{s}",
+  tlFlight: "En el aire",
+  tlDecide: "Decide",
+  tlNoClock: "Sin reloj",
+  tlRace: "Carrera",
+  tlSeconds: "{s} s",
 
   verdictRight: "Buena decisión.",
   verdictWrong: "Mala decisión.",
