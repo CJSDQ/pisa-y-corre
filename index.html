@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¡Pa' la goma! Simulador de coach de tercera</title>
+  <meta name="description" content="Pisa y corre en jugadas reales de MLB. Tú eres el coach de tercera: mándalo o aguántalo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand">¡Pa' la goma!</h1>
+    <div class="controls">
+      <div class="seg" id="modeSeg" role="group" aria-label="Jugadas">
+        <button type="button" data-mode="all"></button>
+        <button type="button" data-mode="home"></button>
+      </div>
+      <label class="select">
+        <span class="sr">Reloj</span>
+        <select id="clockSel"></select>
+      </label>
+      <button type="button" class="link" id="aboutBtn">Acerca</button>
+    </div>
+    <div class="streak" aria-live="polite">
+      <span class="label">Racha</span>
+      <span class="num" id="streakNum">0</span>
+      <span class="best" id="bestNum"></span>
+    </div>
+  </header>
+
+  <p class="banner" id="demoBanner" hidden></p>
+
+  <main class="stage">
+    <section class="field" id="field">
+      <div class="ump" id="ump" hidden></div>
+      <div class="clock" id="clock" hidden></div>
+      <div class="clip" id="clipStage" hidden></div>
+      <p class="tag" id="depthTag" hidden></p>
+      <p class="note" id="note" hidden></p>
+    </section>
+
+    <aside class="panel">
+      <section id="reveal" class="block" hidden>
+        <p class="verdict" id="verdict"></p>
+        <p id="streakLine"></p>
+        <p id="realLine"></p>
+        <p class="big" id="modelLine"></p>
+        <p class="dim" id="numbersLine"></p>
+        <p class="dim small" id="raceLine"></p>
+        <p class="small" id="clipLink"></p>
+      </section>
+      <div class="bug" id="bug">
+        <div class="teams"><span id="batTeam"></span><b id="batScore"></b><span class="dim">vs</span><span id="fldTeam"></span><b id="fldScore"></b></div>
+        <div class="state"><span id="inning"></span><span class="outs" id="outs"></span><span class="bases" id="bases" aria-hidden="true"><i></i><i></i><i class="on"></i></span></div>
+      </div>
+
+      <section id="brief" class="block">
+        <h2></h2>
+        <div class="stat" id="runnerStat"></div>
+        <div class="stat" id="fielderStat"></div>
+        <div class="stat" id="depthStat" hidden></div>
+        <p class="facts" id="facts"></p>
+      </section>
+
+    </aside>
+  </main>
+
+  <div class="callbar" id="callbar">
+    <button type="button" class="btn accent" id="sendBtn" disabled><span></span><kbd>M</kbd></button>
+    <button type="button" class="btn quiet" id="holdBtn" disabled><span></span><kbd>A</kbd></button>
+    <button type="button" class="btn quiet go" id="goBtn"><span></span><kbd>Enter</kbd></button>
+  </div>
+
+  <footer class="foot">Datos de MLB Statcast vía Baseball Savant y la MLB Stats API. Sin afiliación con MLB.</footer>
+
+  <dialog id="about">
+    <h2>Cómo funciona</h2>
+    <p>Corredor en tercera, menos de dos outs, elevado al outfield. Lo atrapan. Tienes unos segundos para decidir si pisa y corre.</p>
+    <p>Mándalo y anota, o aguántalo y lo hubieran sacado: la racha sigue. Al revés, se acaba. Si se acaba el reloj, también.</p>
+    <p>Casi todos los que mandan anotan, así que el juego reparte mitad carreras y mitad outs. Si no, mandarlos siempre ganaría.</p>
+    <p>Después de cada jugada, un modelo de tiempos compara al corredor (velocidad de Statcast) con la bola (dónde la atraparon, brazo del jardinero y un tiempo fijo de transferencia) y da la probabilidad de que anote en este reparto mitad y mitad.</p>
+    <p>La cancha es una recreación. Dónde cayó la bola es real; dónde empezó el jardinero y cuánto estuvo la bola en el aire son estimados. El video es lo que pasó.</p>
+    <p id="aboutData"></p>
+    <form method="dialog"><button class="btn quiet">Cerrar</button></form>
+  </dialog>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="data/plays.js"></script>
+  <script src="js/copy.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

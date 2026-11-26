@@ -1,0 +1,5 @@
+pipeline/cache/
+__pycache__/
+.pytest_cache/
+clips/*.mp4
+.DS_Store
